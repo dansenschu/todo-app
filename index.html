@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- 
+        ============================================
+        KOPFBEREICH (HEAD)
+        Hier stehen Infos über die Seite,
+        die der Besucher nicht direkt sieht.
+        ============================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine erste Web-App</title>
+
+    <!-- 
+        Hier verlinken wir die externe CSS-Datei.
+        "href" zeigt auf den Pfad zur Datei.
+        Das bedeutet: Schau im Ordner "css" nach der Datei "style.css".
+    -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- 
+        ============================================
+        HTML – Das Gerüst (Struktur der Seite)
+        Diese Datei enthält NUR die Struktur.
+        Das Aussehen kommt aus css/style.css,
+        die Logik kommt aus js/app.js.
+        ============================================
+    -->
+    <div class="app">
+        <h1>Meine Aufgaben</h1>
+        <p class="subtitle">Eine einfache To-Do App zum Lernen</p>
+
+        <!-- Eingabebereich: Textfeld + Button -->
+        <div class="input-row">
+            <input 
+                type="text" 
+                id="task-input" 
+                placeholder="Neue Aufgabe eingeben..."
+            >
+            <button id="add-btn">Hinzufügen</button>
+        </div>
+
+        <!-- Hier werden die Aufgaben reinkommen -->
+        <ul class="task-list" id="task-list"></ul>
+
+        <!-- Zähler -->
+        <div class="counter" id="counter"></div>
+    </div>
+
+    <!-- 
+        JavaScript wird ganz unten eingebunden,
+        damit die HTML-Elemente schon geladen sind,
+        bevor das Script darauf zugreift.
+    -->
+    <script src="js/app.js"></script>
+</body>
+</html>

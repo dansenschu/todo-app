@@ -1,0 +1,189 @@
+/* 
+   ============================================
+   style.css – Das komplette Styling der App
+   ============================================
+   Diese Datei kontrolliert das AUSSEHEN.
+   Hier änderst du Farben, Abstände, Schriften usw.
+   
+   TIPP: Ändere die Werte bei den Variablen unten,
+   um das gesamte Farbschema der App anzupassen!
+   ============================================
+*/
+
+/* === FARBVARIABLEN === */
+/* 
+   Definiere Farben an EINER Stelle.
+   So musst du bei einer Änderung nur hier anpassen,
+   und die ganze App ändert sich mit.
+   Probier's aus: Ändere z.B. --primary auf #e53e3e (Rot)!
+*/
+:root {
+    --primary: #667eea;          /* Hauptfarbe (Lila) */
+    --primary-dark: #5a67d8;     /* Dunklere Version davon */
+    --background: #f0f4f8;       /* Seitenhintergrund */
+    --card-bg: white;            /* Karten-Hintergrund */
+    --text-dark: #1a202c;        /* Dunkler Text */
+    --text-normal: #2d3748;      /* Normaler Text */
+    --text-light: #718096;       /* Heller Text */
+    --text-muted: #a0aec0;       /* Sehr heller Text */
+    --border: #e2e8f0;           /* Rahmenfarbe */
+    --task-bg: #f7fafc;          /* Aufgaben-Hintergrund */
+    --danger: #e53e3e;           /* Rot für Löschen */
+}
+
+/* === GRUNDEINSTELLUNGEN === */
+/* Das Sternchen (*) bedeutet: gilt für ALLE Elemente */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* "body" ist die gesamte sichtbare Seite */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--background);    /* Nutzt die Variable von oben */
+    color: var(--text-normal);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* === HAUPTCONTAINER === */
+.app {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* === ÜBERSCHRIFT === */
+h1 {
+    font-size: 1.8em;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.subtitle {
+    color: var(--text-light);
+    margin-bottom: 24px;
+    font-size: 0.95em;
+}
+
+/* === EINGABEBEREICH === */
+.input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary);
+}
+
+button {
+    padding: 12px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+/* === AUFGABENLISTE === */
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    background: var(--task-bg);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: transform 0.15s;
+}
+
+.task-item:hover {
+    transform: translateX(4px);
+}
+
+/* Checkbox */
+.task-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+/* Text der Aufgabe */
+.task-text {
+    flex: 1;
+    font-size: 1em;
+}
+
+/* Durchgestrichener Text für erledigte Aufgaben */
+.done .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Löschen-Button */
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.task-item:hover .delete-btn {
+    opacity: 1;
+}
+
+/* === ZÄHLER === */
+.counter {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* === LEERER ZUSTAND === */
+.empty-state {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted);
+}
+
+.empty-state .emoji {
+    font-size: 2.5em;
+    margin-bottom: 8px;
+}
